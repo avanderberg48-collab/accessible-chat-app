@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible Chat - Screen Reader Optimized</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111827;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        header {
+            background-color: #1f2937;
+            border-bottom: 2px solid #374151;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        header .user-info {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav {
+            background-color: #1f2937;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #374151;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        button:focus {
+            outline: 3px solid #60a5fa;
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background-color: #374151;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #4b5563;
+        }
+
+        .btn-success {
+            background-color: #059669;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #047857;
+        }
+
+        .btn-danger {
+            background-color: #dc2626;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #b91c1c;
+        }
+
+        .btn-active {
+            background-color: #2563eb;
+        }
+
+        .auth-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #1f2937;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .auth-container h2 {
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="file"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            background-color: #374151;
+            border: 2px solid #4b5563;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #60a5fa;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .message-list,
+        .contact-list,
+        .search-results {
+            list-style: none;
+        }
+
+        .message-item,
+        .contact-item,
+        .search-item {
+            background-color: #1f2937;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 2px solid #374151;
+        }
+
+        .message-item:hover,
+        .contact-item:hover,
+        .search-item:hover {
+            border-color: #4b5563;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .message-sender {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .message-time {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .message-text {
+            margin-top: 10px;
+            line-height: 1.8;
+        }
+
+        .reply-indicator {
+            background-color: #374151;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .reply-indicator p:first-child {
+            color: #9ca3af;
+            margin-bottom: 5px;
+        }
+
+        .attachment-info {
+            color: #9ca3af;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .conversation-history {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 30px;
+            padding: 10px;
+            background-color: #0f172a;
+            border-radius: 8px;
+        }
+
+        .conversation-message {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .conversation-message.sent {
+            background-color: #1e3a8a;
+            margin-left: 50px;
+        }
+
+        .conversation-message.received {
+            background-color: #1f2937;
+            margin-right: 50px;
+        }
+
+        .conversation-meta {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 8px;
+        }
+
+        .selected-recipient {
+            background-color: #1f2937;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 2px solid #2563eb;
+        }
+
+        .selected-recipient-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .recipient-name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .recipient-email {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .contact-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info strong {
+            font-size: 18px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .contact-info .email {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .search-form input {
+            flex: 1;
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 28px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #9ca3af;
+            background-color: #1f2937;
+            border-radius: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .link-button {
+            background: none;
+            color: #60a5fa;
+            text-decoration: underline;
+            margin-top: 15px;
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+
+        .link-button:hover {
+            color: #93c5fd;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .nav-buttons button {
+                width: 100%;
+            }
+
+            .conversation-message.sent {
+                margin-left: 20px;
+            }
+
+            .conversation-message.received {
+                margin-right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Screen Reader Announcements -->
+    <div id="announcements" role="status" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+    <!-- Login/Register View -->
+    <div id="authView">
+        <header>
+            <div class="container">
+                <h1>Accessible Chat</h1>
+                <p class="user-info">Screen reader optimized messaging platform</p>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="auth-container">
+                <!-- Login Form -->
+                <div id="loginForm">
+                    <h2>Login to Your Account</h2>
+                    <form id="loginFormElement">
+                        <div class="form-group">
+                            <label for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" name="loginEmail" required aria-required="true" autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" name="loginPassword" required aria-required="true" autocomplete="current-password">
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Login</button>
+                    </form>
+                    <button type="button" class="link-button" onclick="showRegister()">Need an account? Register</button>
+                </div>
+
+                <!-- Register Form -->
+                <div id="registerForm" class="hidden">
+                    <h2>Create New Account</h2>
+                    <form id="registerFormElement">
+                        <div class="form-group">
+                            <label for="registerName">Full Name</label>
+                            <input type="text" id="registerName" name="registerName" required aria-required="true" autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">Email Address</label>
+                            <input type="email" id="registerEmail" name="registerEmail" required aria-required="true" autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" name="registerPassword" required aria-required="true" autocomplete="new-password">
+                        </div>
+                        <button type="submit" class="btn-success" style="width: 100%;">Register</button>
+                    </form>
+                    <button type="button" class="link-button" onclick="showLogin()">Have an account? Login</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Main App View -->
+    <div id="appView" class="hidden">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1>Accessible Chat</h1>
+                    <p class="user-info">Logged in as <span id="currentUserName"></span></p>
+                </div>
+                <button onclick="logout()" class="btn-danger">Logout</button>
+            </div>
+        </header>
+
+        <nav aria-label="Main navigation">
+            <div class="nav-buttons">
+                <button id="navInbox" onclick="showView('inbox')" class="btn-secondary btn-active">Inbox</button>
+                <button id="navContacts" onclick="showView('contacts')" class="btn-secondary">Contacts</button>
+                <button id="navSearch" onclick="showView('search')" class="btn-secondary">Search Users</button>
+                <button id="navCompose" onclick="showView('compose')" class="btn-secondary">Compose</button>
+            </div>
+        </nav>
+
+        <main class="container">
+            <!-- Inbox View -->
+            <section id="inboxView">
+                <div class="section-header">
+                    <h2 id="inboxHeading">Inbox (<span id="inboxCount">0</span> messages)</h2>
+                </div>
+                <ul id="inboxList" class="message-list" role="list"></ul>
+                <div id="inboxEmpty" class="empty-state hidden">
+                    <p>No messages in your inbox</p>
+                </div>
+            </section>
+
+            <!-- Contacts View -->
+            <section id="contactsView" class="hidden">
+                <div class="section-header">
+                    <h2 id="contactsHeading">Contacts (<span id="contactsCount">0</span>)</h2>
+                </div>
+                <ul id="contactsList" class="contact-list" role="list"></ul>
+                <div id="contactsEmpty" class="empty-state hidden">
+                    <p>No contacts yet. Search for users to add contacts.</p>
+                </div>
+            </section>
+
+            <!-- Search Users View -->
+            <section id="searchView" class="hidden">
+                <div class="section-header">
+                    <h2>Search Users</h2>
+                </div>
+                <form id="searchForm" class="search-form">
+                    <label for="searchInput" class="sr-only">Search by name or email</label>
+                    <input type="text" id="searchInput" placeholder="Search by name or email">
+                    <button type="submit" class="btn-primary">Search</button>
+                </form>
+                <div id="searchResultsContainer" class="hidden">
+                    <h3>Results (<span id="searchResultsCount">0</span>)</h3>
+                    <ul id="searchResultsList" class="search-results" role="list"></ul>
+                </div>
+            </section>
+
+            <!-- Compose View -->
+            <section id="composeView" class="hidden">
+                <div class="section-header">
+                    <h2>Compose Message</h2>
+                </div>
+
+                <!-- Contact Selection -->
+                <div id="contactSelection">
+                    <p style="margin-bottom: 20px; color: #9ca3af;">Select a contact to send a message:</p>
+                    <ul id="composeContactsList" class="contact-list" role="list"></ul>
+                </div>
+
+                <!-- Message Composer -->
+                <div id="messageComposer" class="hidden">
+                    <!-- Selected Recipient -->
+                    <div id="selectedRecipient" class="selected-recipient"></div>
+
+                    <!-- Reply Indicator -->
+                    <div id="replyIndicator" class="reply-indicator hidden"></div>
+
+                    <!-- Conversation History -->
+                    <div id="conversationSection" class="hidden">
+                        <h3 style="margin-bottom: 15px;">Conversation History</h3>
+                        <div id="conversationHistory" class="conversation-history" role="list"></div>
+                    </div>
+
+                    <!-- Message Form -->
+                    <form id="composeForm">
+                        <div class="form-group">
+                            <label for="messageText">Message</label>
+                            <textarea id="messageText" placeholder="Type your message here"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="messageFile">Attachment (optional)</label>
+                            <input type="file" id="messageFile">
+                            <p id="fileInfo" class="attachment-info hidden"></p>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%; font-size: 18px;">Send Message</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Global State
+        let currentUser = null;
+        let contacts = [];
+        let messages = [];
+        let selectedContact = null;
+        let replyToMessage = null;
+        let currentView = 'inbox';
+
+        // Announce to screen readers
+        function announce(message) {
+            const announcer = document.getElementById('announcements');
+            announcer.textContent = message;
+            setTimeout(() => announcer.textContent = '', 100);
+        }
+
+        // Initialize app on load
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const userResult = await window.storage.get('current_user');
+                if (userResult) {
+                    currentUser = JSON.parse(userResult.value);
+                    await loadUserData();
+                    showApp();
+                    announce(`Welcome back, ${currentUser.name}`);
+                }
+            } catch (error) {
+                console.log('No saved session');
+            }
+
+            // Setup event listeners
+            document.getElementById('loginFormElement').addEventListener('submit', handleLogin);
+            document.getElementById('registerFormElement').addEventListener('submit', handleRegister);
+            document.getElementById('searchForm').addEventListener('submit', handleSearchUsers);
+            document.getElementById('composeForm').addEventListener('submit', handleSendMessage);
+            document.getElementById('messageFile').addEventListener('change', handleFileSelect);
+        });
+
+        // Show/Hide Auth Forms
+        function showLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('registerForm').classList.add('hidden');
+            announce('Login form');
+        }
+
+        function showRegister() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('registerForm').classList.remove('hidden');
+            announce('Registration form');
+        }
+
+        // Handle Registration
+        async function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+
+            if (!name || !email || !password) {
+                announce('Please fill in all fields');
+                return;
+            }
+
+            try {
+                const existingUser = await window.storage.get(`user_${email}`, true);
+                if (existingUser) {
+                    announce('Email already registered. Please login.');
+                    return;
+                }
+
+                const newUser = {
+                    id: Date.now().toString(),
+                    name: name,
+                    email: email,
+                    password: password,
+                    createdAt: new Date().toISOString()
+                };
+
+                await window.storage.set(`user_${email}`, JSON.stringify(newUser), true);
+                await window.storage.set('current_user', JSON.stringify(newUser));
+
+                currentUser = newUser;
+                contacts = [];
+                messages = [];
+                
+                showApp();
+                announce(`Account created successfully. Welcome, ${name}!`);
+                
+                document.getElementById('registerFormElement').reset();
+            } catch (error) {
+                announce('Registration failed. Please try again.');
+                console.error(error);
+            }
+        }
+
+        // Handle Login
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!email || !password) {
+                announce('Please enter email and password');
+                return;
+            }
+
+            try {
+                const result = await window.storage.get(`user_${email}`, true);
+                if (!result) {
+                    announce('User not found. Please register first.');
+                    return;
+                }
+
+                const user = JSON.parse(result.value);
+                if (user.password !== password) {
+                    announce('Incorrect password');
+                    return;
+                }
+
+                await window.storage.set('current_user', JSON.stringify(user));
+                currentUser = user;
+                
+                await loadUserData();
+                showApp();
+                announce(`Login successful. Welcome, ${user.name}!`);
+                
+                document.getElementById('loginFormElement').reset();
+            } catch (error) {
+                announce('Login failed. Please try again.');
+                console.error(error);
+            }
+        }
+
+        // Load User Data
+        async function loadUserData() {
+            try {
+                const contactsResult = await window.storage.get(`contacts_${currentUser.id}`);
+                if (contactsResult) {
+                    contacts = JSON.parse(contactsResult.value);
+                }
+            } catch (error) {
+                contacts = [];
+            }
+
+            try {
+                const messagesResult = await window.storage.get(`messages_${currentUser.id}`);
+                if (messagesResult) {
+                    messages = JSON.parse(messagesResult.value);
+                }
+            } catch (error) {
+                messages = [];
+            }
+        }
+
+        // Show App
+        function showApp() {
+            document.getElementById('authView').classList.add('hidden');
+            document.getElementById('appView').classList.remove('hidden');
+            document.getElementById('currentUserName').textContent = currentUser.name;
+            showView('inbox');
+        }
+
+        // Logout
+        async function logout() {
+            try {
+                await window.storage.delete('current_user');
+                currentUser = null;
+                contacts = [];
+                messages = [];
+                selectedContact = null;
+                replyToMessage = null;
+                
+                document.getElementById('authView').classList.remove('hidden');
+                document.getElementById('appView').classList.add('hidden');
+                showLogin();
+                announce('Logged out successfully');
+            } catch (error) {
+                announce('Logout failed');
+            }
+        }
+
+        // Show View
+        function showView(viewName) {
+            // Hide all views
+            document.getElementById('inboxView').classList.add('hidden');
+            document.getElementById('contactsView').classList.add('hidden');
+            document.getElementById('searchView').classList.add('hidden');
+            document.getElementById('composeView').classList.add('hidden');
+
+            // Update nav buttons
+            document.querySelectorAll('.nav-buttons button').forEach(btn => {
+                btn.classList.remove('btn-active');
+                btn.classList.add('btn-secondary');
+            });
+
+            // Show selected view
+            currentView = viewName;
+            const viewId = viewName + 'View';
+            const navId = 'nav' + viewName.charAt(0).toUpperCase() + viewName.slice(1);
+            
+            document.getElementById(viewId).classList.remove('hidden');
+            document.getElementById(navId).classList.add('btn-active');
+            document.getElementById(navId).classList.remove('btn-secondary');
+
+            // Refresh view content
+            if (viewName === 'inbox') {
+                renderInbox();
+                announce('Inbox view');
+            } else if (viewName === 'contacts') {
+                renderContacts();
+                announce('Contacts view');
+            } else if (viewName === 'search') {
+                announce('Search users view');
+            } else if (viewName === 'compose') {
+                renderComposeView();
+                announce('Compose message view');
+            }
+        }
+
+        // Render Inbox
+        function renderInbox() {
+            const inboxMessages = messages
+                .filter(m => m.to === currentUser.id)
+                .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            const inboxList = document.getElementById('inboxList');
+            const inboxEmpty = document.getElementById('inboxEmpty');
+            const inboxCount = document.getElementById('inboxCount');
+
+            inboxCount.textContent = inboxMessages.length;
+            inboxList.innerHTML = '';
+
+            if (inboxMessages.length === 0) {
+                inboxEmpty.classList.remove('hidden');
+                inboxList.classList.add('hidden');
+            } else {
+                inboxEmpty.classList.add('hidden');
+                inboxList.classList.remove('hidden');
+
+                inboxMessages.forEach(msg => {
+                    const li = document.createElement('li');
+                    li.className = 'message-item';
+                    
+                    const senderName = getSenderName(msg.from);
+                    const timestamp = formatTime(msg.timestamp);
+
+                    li.innerHTML = `
+                        <div class="message-header">
+                            <div>
+                                <div class="message-sender">${senderName}</div>
+                                <div class="message-time">${timestamp}</div>
+                            </div>
+                            <div class="message-actions">
+                                <button class="btn-primary btn-small" onclick="replyToMsg('${msg.id}')" aria-label="Reply to message from ${senderName}">Reply</button>
+                                <button class="btn-danger btn-small" onclick="deleteMessage('${msg.id}')" aria-label="Delete message">Delete</button>
+                            </div>
+                        </div>
+                        ${msg.replyTo ? `<div class="reply-indicator"><p>Replying to:</p><p>${msg.replyTo.text}</p></div>` : ''}
+                        <div class="message-text">${msg.text || '(No text)'}</div>
+                        ${msg.file ? `<div class="attachment-info">📎 Attachment: ${msg.file.name} (${Math.round(msg.file.size / 1024)}KB)</div>` : ''}
+                    `;
+                    inboxList.appendChild(li);
+                });
+            }
+        }
+
+        // Render Contacts
+        function renderContacts() {
+            const contactsList = document.getElementById('contactsList');
+            const contactsEmpty = document.getElementById('contactsEmpty');
+            const contactsCount = document.getElementById('contactsCount');
+
+            contactsCount.textContent = contacts.length;
+            contactsList.innerHTML = '';
+
+            if (contacts.length === 0) {
+                contactsEmpty.classList.remove('hidden');
+                contactsList.classList.add('hidden');
+            } else {
+                contactsEmpty.classList.add('hidden');
+                contactsList.classList.remove('hidden');
+
+                contacts.forEach(contact => {
+                    const li = document.createElement('li');
+                    li.className = 'contact-item';
+                    
+                    li.innerHTML = `
+                        <div class="contact-grid">
+                            <div class="contact-info">
+                                <strong>${contact.name}</strong>
+                                <span class="email">${contact.email}</span>
+                            </div>
+                            <div class="contact-actions">
+                                <button class="btn-primary" onclick="messageContact('${contact.id}')" aria-label="Send message to ${contact.name}">Message</button>
+                                <button class="btn-danger" onclick="deleteContact('${contact.id}')" aria-label="Delete ${contact.name} from contacts">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                    contactsList.appendChild(li);
+                });
+            }
+        }
+
+        // Render Compose View
+        function renderComposeView() {
+            const contactSelection = document.getElementById('contactSelection');
+            const messageComposer = document.getElementById('messageComposer');
+            const composeContactsList = document.getElementById('composeContactsList');
+
+            if (!selectedContact) {
+                contactSelection.classList.remove('hidden');
+                messageComposer.classList.add('hidden');
+                composeContactsList.innerHTML = '';
+
+                if (contacts.length === 0) {
+                    composeContactsList.innerHTML = '<li class="empty-state"><p>No contacts. Add contacts from Search Users.</p></li>';
+                } else {
+                    contacts.forEach(contact => {
+                        const li = document.createElement('li');
+                        li.className = 'contact-item';
+                        li.innerHTML = `
+                            <button onclick="selectContact('${contact.id}')" class="btn-secondary" style="width: 100%; text-align: left; padding: 20px;">
+                                <strong style="display: block; font-size: 18px; margin-bottom: 5px;">${contact.name}</strong>
+                                <span style="color: #9ca3af; font-size: 14px;">${contact.email}</span>
+                            </button>
+                        `;
+                        composeContactsList.appendChild(li);
+                    });
+                }
+            } else {
+                contactSelection.classList.add('hidden');
+                messageComposer.classList.remove('hidden');
+                renderMessageComposer();
+            }
+        }
+
+        // Render Message Composer
+        function renderMessageComposer() {
+            const selectedRecipient = document.getElementById('selectedRecipient');
+            selectedRecipient.innerHTML = `
+                <div class="selected-recipient-header">
+                    <div>
+                        <div class="recipient-name">To: ${selectedContact.name}</div>
+                        <div class="recipient-email">${selectedContact.email}</div>
+                    </div>
+                    <button onclick="deselectContact()" class="btn-secondary" aria-label="Change recipient">Change</button>
+                </div>
+            `;
+
+            // Show/hide reply indicator
+            const replyIndicator = document.getElementById('replyIndicator');
+            if (replyToMessage) {
+                replyIndicator.classList.remove('hidden');
+                replyIndicator.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                        <p style="color: #9ca3af;">Replying to:</p>
+                        <button onclick="cancelReply()" class="btn-secondary btn-small" aria-label="Cancel reply">Cancel</button>
+                    </div>
+                    <p>${replyToMessage.text}</p>
+                `;
+            } else {
+                replyIndicator.classList.add('hidden');
+            }
+
+            // Render conversation history
+            renderConversation();
+        }
+
+        // Render Conversation
+        function renderConversation() {
+            const conversationHistory = document.getElementById('conversationHistory');
+            const conversationSection = document.getElementById('conversationSection');
+            
+            const conversation = messages
+                .filter(m => 
+                    (m.from === currentUser.id && m.to === selectedContact.id) ||
+                    (m.from === selectedContact.id && m.to === currentUser.id)
+                )
+                .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+
+            if (conversation
